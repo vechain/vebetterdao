@@ -29,13 +29,8 @@ import { useAccountPermissions } from "../../../../../../api/contracts/account/h
 import { URL_REGEX } from "../../../../../../constants/url"
 import { useUpdateAppDetails } from "../../../../../../hooks/xApp/useUpdateAppDetails"
 import { useUploadAppMetadata } from "../../../../../../hooks/xApp/useUploadAppMetadata"
-import { useCurrentAppBanner } from "../../../hooks/useCurrentAppBanner"
-import { useCurrentAppLogo } from "../../../hooks/useCurrentAppLogo"
 import { useCurrentAppMetadata } from "../../../hooks/useCurrentAppMetadata"
 import { useCurrentAppRole } from "../../../hooks/useCurrentAppRole"
-import { useCurrentAppScreenshots } from "../../../hooks/useCurrentAppScreenshots"
-import { useCurrentAppVeWorldBanner } from "../../../hooks/useCurrentAppVeWorldBanner"
-import { useCurrentAppVeWorldFeaturedImage } from "../../../hooks/useCurrentAppVeWorldFeaturedImage"
 
 import { EditAppBanner } from "./components/EditAppBanner"
 import { EditAppCategories } from "./components/EditAppCategories/EditAppCategories"
@@ -76,11 +71,6 @@ const findUrlByName = (urls: { name: string; url: string }[] | undefined, name: 
 export const EditAppPageContent = () => {
   const { t } = useTranslation()
   const { appMetadata } = useCurrentAppMetadata()
-  const { logo } = useCurrentAppLogo()
-  const { banner } = useCurrentAppBanner()
-  const { screenshots } = useCurrentAppScreenshots()
-  const { veWorldBanner } = useCurrentAppVeWorldBanner()
-  const { veWorldFeaturedImage } = useCurrentAppVeWorldFeaturedImage()
   const router = useRouter()
   const { open: isOpen, onOpen, onClose } = useDisclosure()
   const { isTxModalOpen, onClose: onTxModalClose } = useTransactionModal()
@@ -91,9 +81,9 @@ export const EditAppPageContent = () => {
 
   const form = useForm<EditAppForm>({
     defaultValues: {
-      screenshots: screenshots,
-      logoImage: logo,
-      bannerImage: banner,
+      screenshots: (appMetadata?.screenshots ?? []).filter(Boolean),
+      logoImage: appMetadata?.logo ?? "",
+      bannerImage: appMetadata?.banner ?? "",
       name: appMetadata?.name ?? "",
       external_url: appMetadata?.external_url ?? "",
       description: appMetadata?.description ?? "",
@@ -103,8 +93,8 @@ export const EditAppPageContent = () => {
       telegramUrl: findUrlByName(appMetadata?.social_urls, "Telegram"),
       youtubeUrl: findUrlByName(appMetadata?.social_urls, "Youtube"),
       mediumUrl: findUrlByName(appMetadata?.social_urls, "Medium"),
-      ve_world_bannerImage: veWorldBanner,
-      ve_world_featured_image: veWorldFeaturedImage,
+      ve_world_bannerImage: appMetadata?.ve_world?.banner ?? "",
+      ve_world_featured_image: appMetadata?.ve_world?.featured_image ?? "",
       categories: (appMetadata?.categories ?? []).filter(id => !DEPRECATED_IDS.includes(id)), // remove the deprecated categories
     },
   })
@@ -196,34 +186,16 @@ export const EditAppPageContent = () => {
         telegramUrl: findUrlByName(appMetadata.social_urls, "Telegram"),
         youtubeUrl: findUrlByName(appMetadata.social_urls, "Youtube"),
         mediumUrl: findUrlByName(appMetadata.social_urls, "Medium"),
-        logoImage: logo || "",
-        bannerImage: banner || "",
-        screenshots: screenshots.filter(Boolean),
-        ve_world_bannerImage: veWorldBanner || "",
-        ve_world_featured_image: veWorldFeaturedImage || "",
+        // Keep the stored image URIs: only images replaced by the admin (base64) get re-uploaded
+        logoImage: appMetadata.logo ?? "",
+        bannerImage: appMetadata.banner ?? "",
+        screenshots: (appMetadata.screenshots ?? []).filter(Boolean),
+        ve_world_bannerImage: appMetadata.ve_world?.banner ?? "",
+        ve_world_featured_image: appMetadata.ve_world?.featured_image ?? "",
         categories: (appMetadata.categories ?? []).filter(id => !DEPRECATED_IDS.includes(id)),
       })
     }
-  }, [appMetadata, logo, banner, screenshots, veWorldBanner, veWorldFeaturedImage, form])
-
-  // Update async-loaded images individually (they may arrive after metadata)
-  useEffect(() => {
-    if (!hasResetRef.current) return
-    if (logo) form.setValue("logoImage", logo)
-    if (banner) form.setValue("bannerImage", banner)
-    if (veWorldBanner) form.setValue("ve_world_bannerImage", veWorldBanner)
-    if (veWorldFeaturedImage) form.setValue("ve_world_featured_image", veWorldFeaturedImage)
-  }, [logo, banner, veWorldBanner, veWorldFeaturedImage, form])
-
-  // Sync screenshots separately to avoid new-array-reference triggering reset
-  const screenshotsKey = screenshots.filter(Boolean).join(",")
-  useEffect(() => {
-    if (!hasResetRef.current) return
-    const valid = screenshots.filter(Boolean)
-    if (valid.length > 0 && form.getValues("screenshots").filter(Boolean).length === 0) {
-      form.setValue("screenshots", valid)
-    }
-  }, [screenshotsKey, form, screenshots])
+  }, [appMetadata, form])
 
   if (!isAdminOrModerator && !permissions?.isAdminOfX2EarnApps) {
     return null

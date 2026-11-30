@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next"
 import { toaster } from "@/components/ui/toaster"
 import { blobToBase64 } from "@/utils/BlobUtils"
 import { handleImageCompression } from "@/utils/imageListCompression"
+import { convertUriToUrl } from "@/utils/uri"
 
 import { IMAGE_REQUIREMENTS, LOGO_UPLOAD_GUIDELINES } from "../../../../../../../constants/XAppsMedia"
 import { validateImage } from "../../../../../../../utils/ImageValidation"
@@ -65,7 +66,7 @@ export const EditAppLogo = ({ form }: Props) => {
       </Text>
       <Flex w="64px" h="64px" flexBasis={"64px"} position={"relative"} rounded="16px">
         <Image
-          src={logo ?? notFoundImage}
+          src={logo ? convertUriToUrl(logo) : notFoundImage}
           alt={"logo"}
           maxWidth="none"
           h="full"
