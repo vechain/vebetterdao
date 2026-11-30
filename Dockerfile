@@ -69,6 +69,13 @@ RUN rm -rf /usr/local/lib/node_modules/npm \
     /usr/local/bin/npm /usr/local/bin/npx \
     /usr/local/bin/corepack /opt/yarn-*
 
+# Upstream slim image lags Debian security fixes; patch flagged packages
+# until a rebuilt digest ships them (pam deb12u3, libzstd1 deb12u1, zlib1g deb12u1).
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends --only-upgrade \
+    libpam0g libpam-modules libpam-modules-bin libpam-runtime libzstd1 zlib1g \
+  && rm -rf /var/lib/apt/lists/*
+
 WORKDIR /app
 
 ENV NODE_ENV=production

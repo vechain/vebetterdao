@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next"
 import { toaster } from "@/components/ui/toaster"
 import { blobToBase64 } from "@/utils/BlobUtils"
 import { handleImageCompression } from "@/utils/imageListCompression"
+import { convertUriToUrl } from "@/utils/uri"
 
 import { VeWorldFeaturedImageGuidelines } from "../../../../../../../components/CreateEditAppForm/VeWorldFeaturedImageGuidelines"
 import { IMAGE_REQUIREMENTS, VE_WOLRD_SCALING_FACTOR, AVG_PHONE_WIDTH } from "../../../../../../../constants/XAppsMedia"
@@ -76,7 +77,7 @@ export const EditVeWorldFeatureImage = ({ form }: Props) => {
       <Heading size="2xl">{t("Featured Image")}</Heading>
       <Flex w={computedWidth} h="76px" position={"relative"} rounded="12px" mt={4}>
         <Image
-          src={featuredImage ?? notFoundImage}
+          src={featuredImage ? convertUriToUrl(featuredImage) : notFoundImage}
           onError={e => {
             console.error("Image failed to load:", e)
             e.currentTarget.src = notFoundImage
