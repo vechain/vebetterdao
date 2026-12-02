@@ -2,9 +2,10 @@
 import { useChakraContext } from "@chakra-ui/react"
 import { getConfig, getPublicEnv } from "@repo/config"
 import { NETWORK_TYPE } from "@repo/constants"
-import { useCurrentLanguage } from "@vechain/vechain-kit"
+import { useCurrentLanguage, useWallet } from "@vechain/vechain-kit"
 import dynamic from "next/dynamic"
-import { useEffect } from "react"
+import { usePathname, useRouter } from "next/navigation"
+import { useEffect, useRef } from "react"
 import { useTranslation } from "react-i18next"
 
 import { useColorMode } from "@/components/ui/color-mode"
@@ -39,6 +40,34 @@ function LanguageSync({ children }: Props) {
   }, [i18nInstance, setKitLanguage])
 
   return <>{children}</>
+}
+
+const OAUTH_RETURN_PATH_KEY = "oauth-return-path"
+
+// Privy matches OAuth redirect URLs by full path, so social login always redirects to the origin
+// (see customOAuthRedirectUrl); this sends the user back to the page they started the login from.
+function OAuthReturnPath() {
+  const pathname = usePathname()
+  const router = useRouter()
+  const { connection } = useWallet()
+  const isOAuthReturn = useRef(false)
+
+  useEffect(() => {
+    isOAuthReturn.current = new URLSearchParams(window.location.search).has("privy_oauth_code")
+  }, [])
+
+  useEffect(() => {
+    if (connection.isConnected) {
+      if (!isOAuthReturn.current) return
+      isOAuthReturn.current = false
+      const returnPath = sessionStorage.getItem(OAUTH_RETURN_PATH_KEY)
+      if (returnPath && returnPath !== "/") router.replace(returnPath)
+      return
+    }
+    if (!isOAuthReturn.current) sessionStorage.setItem(OAUTH_RETURN_PATH_KEY, pathname + window.location.search)
+  }, [connection.isConnected, pathname, router])
+
+  return null
 }
 
 export function VechainKitProviderWrapper({ children }: Props) {
@@ -101,6 +130,7 @@ export function VechainKitProviderWrapper({ children }: Props) {
         embeddedWallets: {
           createOnLogin: "all-users",
         },
+        customOAuthRedirectUrl: typeof window !== "undefined" ? window.location.origin : undefined,
       }}
       feeDelegation={{
         delegatorUrl: getPublicEnv("NEXT_PUBLIC_DELEGATOR_URL"),
@@ -146,6 +176,7 @@ export function VechainKitProviderWrapper({ children }: Props) {
           },
         ],
       }}>
+      <OAuthReturnPath />
       <LanguageSync>{children}</LanguageSync>
     </VeChainKitProvider>
   )
