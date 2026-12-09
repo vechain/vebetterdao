@@ -4,7 +4,7 @@ import { useTranslation, Trans } from "react-i18next"
 import { IoWarningOutline } from "react-icons/io5"
 
 import { BaseModal } from "@/components/BaseModal"
-import { gmNfts } from "@/constants/gmNfts"
+import { formatGmRewardWeight, gmNfts } from "@/constants/gmNfts"
 import { useTransactionModal } from "@/providers/TransactionModalProvider"
 import AnalyticsUtils from "@/utils/AnalyticsUtils/AnalyticsUtils"
 
@@ -60,8 +60,8 @@ export const DetachGMToXNodeModal = ({ gmId, gmLevel, xNodeId, isOpen, onClose }
                 values={{
                   level: levelAfterDetach,
                   name: levelAfterName,
-                  currentMultiplier,
-                  afterMultiplier,
+                  currentMultiplier: formatGmRewardWeight(currentMultiplier),
+                  afterMultiplier: formatGmRewardWeight(afterMultiplier),
                 }}
                 components={{ bold: <Text as="span" color="fg.error" fontWeight="semibold" /> }}
               />
@@ -70,7 +70,7 @@ export const DetachGMToXNodeModal = ({ gmId, gmLevel, xNodeId, isOpen, onClose }
         )}
 
         <Text textStyle="sm" color="text.subtle">
-          {t("Your Node will be freed and can be attached to another GM NFT. You can always re-attach it later.")}
+          {t("Your Node will be freed from this GM NFT. Your paid B3TR upgrade progress will not be affected.")}
         </Text>
 
         <VStack align="stretch" w="full">

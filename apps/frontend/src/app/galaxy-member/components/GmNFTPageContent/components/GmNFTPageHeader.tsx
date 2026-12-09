@@ -23,7 +23,7 @@ import { useTranslation } from "react-i18next"
 
 import { useGMMaxLevel } from "@/api/contracts/galaxyMember/hooks/useGMMaxLevel"
 import { GmActionButton } from "@/components/GmActionButton"
-import { gmNfts } from "@/constants/gmNfts"
+import { formatGmRewardWeight, gmNfts } from "@/constants/gmNfts"
 
 import { UserGM } from "../../../../../api/contracts/galaxyMember/hooks/useGetUserGMs"
 import { getLevelGradient } from "../../../../../api/contracts/galaxyMember/utils/getLevelGradient"
@@ -138,7 +138,7 @@ export const GmNFTPageHeader = ({ gm }: { gm: UserGM }) => {
               </Heading>
               <HStack bg={{ base: "gray.100", _dark: "#FFFFFF4A" }} rounded="8px" padding="4px 8px" gap={1}>
                 <Text color="text.default" textStyle={isAbove800 ? "md" : "xs"} fontWeight="semibold">
-                  {multiplier}
+                  {formatGmRewardWeight(multiplier)}
                   {"x"}
                 </Text>
                 <Text color="text.default" textStyle={isAbove800 ? "md" : "xs"} lineClamp={1}>

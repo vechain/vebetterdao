@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next"
 import { getLevelGradient } from "@/api/contracts/galaxyMember/utils/getLevelGradient"
 import { FeatureFlagWrapper } from "@/components/FeatureFlagWrapper"
 import { FeatureFlag } from "@/constants/featureFlag"
+import { formatGmRewardWeight } from "@/constants/gmNfts"
 
 export const GMNFTCard = ({
   imageUrl,
@@ -87,7 +88,7 @@ export const GMNFTCard = ({
             <FeatureFlagWrapper feature={FeatureFlag.GALAXY_MEMBER_UPGRADES} fallback={<></>}>
               <HStack gap={1}>
                 <Text color="white" textStyle="sm" fontWeight="semibold">
-                  {multiplier}
+                  {formatGmRewardWeight(multiplier)}
                   {"x"}
                 </Text>
                 <Text color="white" textStyle="sm" lineClamp={1}>

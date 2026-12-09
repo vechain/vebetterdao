@@ -3358,5 +3358,22 @@
   "{{value}} votes": "{{value}} votes",
   "{{value}}x reward weight": "Poids de récompense {{value}}x",
   "{{wallets}} unique wallets performed {{actions}} sustainability actions": "{{wallets}} portefeuilles uniques ont effectué {{actions}} actions de durabilité",
-  "→": "→"
+  "→": "→",
+  "The higher your GM level, the greater your share of the GM Rewards Pool (5% of weekly B3TR emissions). Upgrade by donating B3TR to the DAO Treasury.": "Plus votre niveau GM est élevé, plus votre part du GM Rewards Pool (5 % des émissions hebdomadaires de B3TR) est importante. Améliorez votre niveau en faisant un don de B3TR à la trésorerie de la DAO.",
+  "Your Node will be freed from this GM NFT. Your paid B3TR upgrade progress will not be affected.": "Votre nœud sera détaché de ce GM NFT. Votre progression d'amélioration payée en B3TR ne sera pas affectée.",
+  "Your Node is outdated. Endorsements are no longer active. Migrate to StarGate to restore full functionality.": "Votre nœud est obsolète. Les parrainages ne sont plus actifs. Migrez vers StarGate pour rétablir toutes les fonctionnalités.",
+  "New progressive reward weights, lower Jupiter–Uranus upgrade costs, and investment parity across all tiers.": "Nouveaux poids de récompense progressifs, coûts d'amélioration réduits pour Jupiter–Uranus et parité d'investissement sur tous les niveaux.",
+  "GM NFT Restructuring": "Restructuration des GM NFT",
+  "Upgrade costs are lowered for Jupiter (80K), Saturn (130K), and Uranus (210K B3TR). Neptune and Galaxy are temporarily paused pending a future supply-cap proposal.": "Les coûts d'amélioration sont réduits pour Jupiter (80K), Saturn (130K) et Uranus (210K B3TR). Neptune et Galaxy sont temporairement suspendus dans l'attente d'une future proposition de plafond d'offre.",
+  "Free node-based GM upgrades have been removed. All paid B3TR donations and leftover upgrade credits are preserved, and attached nodes can be detached anytime.": "Les améliorations gratuites de GM basées sur les nœuds ont été supprimées. Tous les dons en B3TR payés et les crédits restants sont conservés, et les nœuds associés peuvent être détachés à tout moment.",
+  "See the complete tier breakdown and updated parameters in the": "Consultez le détail complet des niveaux et les paramètres mis à jour dans la",
+  "VeBetter Documentation": "Documentation VeBetter",
+  "GM NFTs Just Got a Major Upgrade!": "Les GM NFT viennent de recevoir une mise à jour majeure !",
+  "Weights now scale progressively so every next tier is 8% more efficient than the one before it.": "Les poids évoluent désormais progressivement afin que chaque niveau suivant soit 8 % plus efficace que le précédent.",
+  "Buy Galaxy Member NFT": "Acheter un Galaxy Member NFT",
+  "Following the passed governance proposal, Galaxy Member NFT reward weights, upgrade costs, and node rules have been restructured - making upgrading your GM NFT an exciting investment again.": "À la suite de la proposition de gouvernance adoptée, les poids de récompense, les coûts d'amélioration et les règles de nœuds des Galaxy Member NFT ont été restructurés - faisant de l'amélioration de votre GM NFT un investissement à nouveau attractif.",
+  "Progressive Reward Weights": "Poids de récompense progressifs",
+  "Lower Higher-Tier Costs": "Coûts réduits aux niveaux supérieurs",
+  "Free Node Upgrades Removed": "Améliorations gratuites par nœud supprimées",
+  "Free node GM upgrades have been removed. You can detach an attached node at any time without affecting your paid B3TR upgrade progress.": "Les améliorations gratuites de GM liées aux nœuds ont été supprimées. Vous pouvez détacher un nœud associé à tout moment sans affecter votre progression payante en B3TR."
 }

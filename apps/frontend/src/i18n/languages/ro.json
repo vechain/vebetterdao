@@ -3358,5 +3358,22 @@
   "{{value}} votes": "{{value}} voturi",
   "{{value}}x reward weight": "{{value}}x pondere recompensă",
   "{{wallets}} unique wallets performed {{actions}} sustainability actions": "{{wallets}} portofele unice au efectuat {{actions}} acțiuni de sustenabilitate",
-  "→": "→"
+  "→": "→",
+  "The higher your GM level, the greater your share of the GM Rewards Pool (5% of weekly B3TR emissions). Upgrade by donating B3TR to the DAO Treasury.": "Cu cât nivelul tău GM este mai ridicat, cu atât cota ta din GM Rewards Pool (5% din emisiile săptămânale B3TR) este mai mare. Fă upgrade donând B3TR către Trezoreria DAO.",
+  "Your Node will be freed from this GM NFT. Your paid B3TR upgrade progress will not be affected.": "Nodul tău va fi eliberat de acest GM NFT. Progresul tău de upgrade plătit în B3TR nu va fi afectat.",
+  "Your Node is outdated. Endorsements are no longer active. Migrate to StarGate to restore full functionality.": "Nodul tău este învechit. Susținerile (endorsements) nu mai sunt active. Migrează la StarGate pentru a restabili funcționalitatea completă.",
+  "New progressive reward weights, lower Jupiter–Uranus upgrade costs, and investment parity across all tiers.": "Ponderi progresive noi de recompensă, costuri de upgrade mai mici pentru Jupiter–Uranus și paritate de investiție pe toate nivelurile.",
+  "GM NFT Restructuring": "Restructurare GM NFT",
+  "Upgrade costs are lowered for Jupiter (80K), Saturn (130K), and Uranus (210K B3TR). Neptune and Galaxy are temporarily paused pending a future supply-cap proposal.": "Costurile de upgrade sunt reduse pentru Jupiter (80K), Saturn (130K) și Uranus (210K B3TR). Neptune și Galaxy sunt puse temporar pe pauză până la o viitoare propunere de plafonare a ofertei.",
+  "Free node-based GM upgrades have been removed. All paid B3TR donations and leftover upgrade credits are preserved, and attached nodes can be detached anytime.": "Upgrade-urile GM gratuite bazate pe noduri au fost eliminate. Toate donațiile plătite în B3TR și creditele rămase sunt păstrate, iar nodurile atașate pot fi detașate oricând.",
+  "See the complete tier breakdown and updated parameters in the": "Vezi structura completă pe niveluri și parametrii actualizați în",
+  "VeBetter Documentation": "Documentația VeBetter",
+  "GM NFTs Just Got a Major Upgrade!": "GM NFT-urile tocmai au primit un upgrade major!",
+  "Weights now scale progressively so every next tier is 8% more efficient than the one before it.": "Ponderile cresc acum progresiv, astfel încât fiecare nivel următor este cu 8% mai eficient decât precedentul.",
+  "Buy Galaxy Member NFT": "Cumpără Galaxy Member NFT",
+  "Following the passed governance proposal, Galaxy Member NFT reward weights, upgrade costs, and node rules have been restructured - making upgrading your GM NFT an exciting investment again.": "În urma propunerii de guvernanță aprobate, ponderile de recompensă, costurile de upgrade și regulile nodurilor pentru Galaxy Member NFT au fost restructurate - făcând din nou upgrade-ul GM NFT-ului tău o investiție atractivă.",
+  "Progressive Reward Weights": "Ponderi progresive de recompensă",
+  "Lower Higher-Tier Costs": "Costuri mai mici la nivelurile superioare",
+  "Free Node Upgrades Removed": "Upgrade-urile gratuite prin nod eliminate",
+  "Free node GM upgrades have been removed. You can detach an attached node at any time without affecting your paid B3TR upgrade progress.": "Upgrade-urile gratuite GM bazate pe noduri au fost eliminate. Poți detașa un nod atașat oricând fără a-ți afecta progresul de upgrade plătit în B3TR."
 }
