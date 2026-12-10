@@ -8,7 +8,7 @@ import { CurveArrowIcon } from "@/components/Icons/CurveArrowIcon"
 import { ThreeSparklesIcon } from "@/components/Icons/ThreeSparklesIcon"
 import { ThreeTokensIcon } from "@/components/Icons/ThreeTokensIcon"
 import { Tooltip } from "@/components/ui/tooltip"
-import { gmNfts } from "@/constants/gmNfts"
+import { formatGmRewardWeight, gmNfts } from "@/constants/gmNfts"
 import { useTransactionModal } from "@/providers/TransactionModalProvider"
 import AnalyticsUtils from "@/utils/AnalyticsUtils/AnalyticsUtils"
 
@@ -73,7 +73,7 @@ export const AttachGMToXNodeModal = ({ gmId, node, isOpen, onClose }: Props) => 
     },
     {
       Icon: ThreeSparklesIcon,
-      title: t("Earn {{multiplier}}x rewards", { multiplier: levelAfterMultiplier }),
+      title: t("Earn {{multiplier}}x rewards", { multiplier: formatGmRewardWeight(levelAfterMultiplier) }),
       description: t(
         "A higher level means a bigger share of the GM Rewards Pool, which distributes 5% of weekly B3TR emissions to voters.",
       ),

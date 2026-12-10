@@ -3358,5 +3358,22 @@
   "{{value}} votes": "{{value}} 票",
   "{{value}}x reward weight": "{{value}}倍奖励权重",
   "{{wallets}} unique wallets performed {{actions}} sustainability actions": "{{wallets}}个独立钱包执行了{{actions}}次可持续行动",
-  "→": "→"
+  "→": "→",
+  "The higher your GM level, the greater your share of the GM Rewards Pool (5% of weekly B3TR emissions). Upgrade by donating B3TR to the DAO Treasury.": "您的 GM 等级越高，在 GM 奖励池（每周 B3TR 发行量的 5%）中所占份额就越大。通过向 DAO 国库捐赠 B3TR 进行升级。",
+  "Your Node will be freed from this GM NFT. Your paid B3TR upgrade progress will not be affected.": "您的节点将从此 GM NFT 解绑。您已支付的 B3TR 升级进度将不受影响。",
+  "Your Node is outdated. Endorsements are no longer active. Migrate to StarGate to restore full functionality.": "您的节点已过时，背书功能不再有效。请迁移至 StarGate 以恢复完整功能。",
+  "New progressive reward weights, lower Jupiter–Uranus upgrade costs, and investment parity across all tiers.": "全新递增奖励权重、更低的 Jupiter–Uranus 升级成本，以及跨等级投资对等机制。",
+  "GM NFT Restructuring": "GM NFT 重构",
+  "Upgrade costs are lowered for Jupiter (80K), Saturn (130K), and Uranus (210K B3TR). Neptune and Galaxy are temporarily paused pending a future supply-cap proposal.": "Jupiter (80K)、Saturn (130K) 和 Uranus (210K B3TR) 的升级成本已下调；Neptune 和 Galaxy 暂时暂停，等待未来的供应上限提案。",
+  "Free node-based GM upgrades have been removed. All paid B3TR donations and leftover upgrade credits are preserved, and attached nodes can be detached anytime.": "基于节点的免费 GM 升级已移除。所有已支付的 B3TR 捐赠和剩余升级额度均完整保留，已绑定节点可随时解绑。",
+  "See the complete tier breakdown and updated parameters in the": "查看完整等级明细与更新参数：",
+  "VeBetter Documentation": "VeBetter 文档",
+  "GM NFTs Just Got a Major Upgrade!": "GM NFT 刚迎来重大升级！",
+  "Weights now scale progressively so every next tier is 8% more efficient than the one before it.": "权重现采用递增设计，使每一个下一等级都比前一等级高效 8%。",
+  "Buy Galaxy Member NFT": "购买 Galaxy Member NFT",
+  "Following the passed governance proposal, Galaxy Member NFT reward weights, upgrade costs, and node rules have been restructured - making upgrading your GM NFT an exciting investment again.": "根据已通过的治理提案，Galaxy Member NFT 的奖励权重、升级成本及节点规则已重构 - 让升级您的 GM NFT 再次成为一项令人期待的投资。",
+  "Progressive Reward Weights": "递增奖励权重",
+  "Lower Higher-Tier Costs": "降低高阶升级成本",
+  "Free Node Upgrades Removed": "已取消免费节点升级",
+  "Free node GM upgrades have been removed. You can detach an attached node at any time without affecting your paid B3TR upgrade progress.": "免费节点 GM 升级已取消。您可以随时解绑已绑定的节点，且不会影响您已支付的 B3TR 升级进度。"
 }

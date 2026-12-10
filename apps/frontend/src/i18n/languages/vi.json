@@ -3358,5 +3358,22 @@
   "{{value}} votes": "{{value}} phiếu bầu",
   "{{value}}x reward weight": "Trọng lượng thưởng {{value}}x",
   "{{wallets}} unique wallets performed {{actions}} sustainability actions": "{{wallets}} ví duy nhất đã thực hiện {{actions}} hành động bền vững",
-  "→": "→"
+  "→": "→",
+  "The higher your GM level, the greater your share of the GM Rewards Pool (5% of weekly B3TR emissions). Upgrade by donating B3TR to the DAO Treasury.": "Cấp GM của bạn càng cao, phần thưởng bạn nhận được từ Quỹ Thưởng GM (5% lượng phát hành B3TR hằng tuần) càng lớn. Nâng cấp bằng cách quyên góp B3TR vào Kho bạc DAO.",
+  "Your Node will be freed from this GM NFT. Your paid B3TR upgrade progress will not be affected.": "Node của bạn sẽ được tách khỏi GM NFT này. Tiến độ nâng cấp B3TR đã trả phí của bạn sẽ không bị ảnh hưởng.",
+  "Your Node is outdated. Endorsements are no longer active. Migrate to StarGate to restore full functionality.": "Node của bạn đã lỗi thời. Chức năng bảo chứng không còn hoạt động. Hãy chuyển sang StarGate để khôi phục đầy đủ tính năng.",
+  "New progressive reward weights, lower Jupiter–Uranus upgrade costs, and investment parity across all tiers.": "Trọng số thưởng lũy tiến mới, giảm chi phí nâng cấp Jupiter–Uranus và cân bằng đầu tư trên mọi cấp độ.",
+  "GM NFT Restructuring": "Cơ cấu lại GM NFT",
+  "Upgrade costs are lowered for Jupiter (80K), Saturn (130K), and Uranus (210K B3TR). Neptune and Galaxy are temporarily paused pending a future supply-cap proposal.": "Chi phí nâng cấp đã được giảm cho Jupiter (80K), Saturn (130K) và Uranus (210K B3TR). Neptune và Galaxy tạm thời dừng lại chờ đề xuất giới hạn nguồn cung trong tương lai.",
+  "Free node-based GM upgrades have been removed. All paid B3TR donations and leftover upgrade credits are preserved, and attached nodes can be detached anytime.": "Tính năng nâng cấp GM miễn phí dựa trên Node đã được gỡ bỏ. Tất cả khoản đóng góp B3TR đã trả và tín dụng nâng cấp còn lại đều được bảo toàn, và bạn có thể tách Node đã gắn bất kỳ lúc nào.",
+  "See the complete tier breakdown and updated parameters in the": "Xem chi tiết đầy đủ các cấp và thông số cập nhật tại",
+  "VeBetter Documentation": "Tài liệu VeBetter",
+  "GM NFTs Just Got a Major Upgrade!": "GM NFT vừa nhận được bản nâng cấp lớn!",
+  "Weights now scale progressively so every next tier is 8% more efficient than the one before it.": "Trọng số hiện tăng lũy tiến để mỗi cấp tiếp theo hiệu quả hơn 8% so với cấp trước đó.",
+  "Buy Galaxy Member NFT": "Mua Galaxy Member NFT",
+  "Following the passed governance proposal, Galaxy Member NFT reward weights, upgrade costs, and node rules have been restructured - making upgrading your GM NFT an exciting investment again.": "Theo đề xuất quản trị đã được thông qua, trọng số phần thưởng, chi phí nâng cấp và quy tắc Node của Galaxy Member NFT đã được cơ cấu lại - giúp việc nâng cấp GM NFT của bạn trở lại thành một khoản đầu tư hấp dẫn.",
+  "Progressive Reward Weights": "Trọng số thưởng lũy tiến",
+  "Lower Higher-Tier Costs": "Giảm chi phí nâng cấp cấp cao",
+  "Free Node Upgrades Removed": "Loại bỏ nâng cấp miễn phí bằng Node",
+  "Free node GM upgrades have been removed. You can detach an attached node at any time without affecting your paid B3TR upgrade progress.": "Tính năng nâng cấp GM miễn phí bằng Node đã bị loại bỏ. Bạn có thể hủy liên kết Node đã gắn bất cứ lúc nào mà không ảnh hưởng đến tiến độ nâng cấp B3TR đã trả phí."
 }
