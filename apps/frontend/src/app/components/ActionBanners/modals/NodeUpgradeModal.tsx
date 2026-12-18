@@ -39,7 +39,7 @@ export const NodeUpgradeModal = ({ isOpen, onClose }: Props) => {
 
         <Text textStyle="sm" textAlign="center">
           {t(
-            "Your Node is outdated. Endorsements and Galaxy Member benefits are no longer active. Migrate to Stargate to restore full functionality.",
+            "Your Node is outdated. Endorsements are no longer active. Migrate to StarGate to restore full functionality.",
           )}
         </Text>
 

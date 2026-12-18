@@ -8,6 +8,7 @@ import { useTranslation } from "react-i18next"
 import { toaster } from "@/components/ui/toaster"
 import { blobToBase64 } from "@/utils/BlobUtils"
 import { imageListCompression } from "@/utils/imageListCompression"
+import { convertUriToUrl } from "@/utils/uri"
 
 import { IMAGE_REQUIREMENTS, SCREENSHOT_UPLOAD_GUIDELINES } from "../../../../../../../constants/XAppsMedia"
 import { validateImage } from "../../../../../../../utils/ImageValidation"
@@ -177,7 +178,13 @@ const DraggableScreenshot = ({
           <UilTrash size="24px" />
         </IconButton>
       </HStack>
-      <Image src={screenshot} alt={`Screenshot ${index + 1}`} h="full" objectFit="contain" draggable="false" />
+      <Image
+        src={convertUriToUrl(screenshot)}
+        alt={`Screenshot ${index + 1}`}
+        h="full"
+        objectFit="contain"
+        draggable="false"
+      />
     </Reorder.Item>
   )
 }

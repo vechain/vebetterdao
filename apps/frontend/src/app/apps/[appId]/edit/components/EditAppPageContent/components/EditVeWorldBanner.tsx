@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next"
 import { toaster } from "@/components/ui/toaster"
 import { blobToBase64 } from "@/utils/BlobUtils"
 import { handleImageCompression } from "@/utils/imageListCompression"
+import { convertUriToUrl } from "@/utils/uri"
 
 import {
   IMAGE_REQUIREMENTS,
@@ -58,7 +59,7 @@ export const EditVeWorldBanner = ({ form }: Props) => {
       <Heading size="2xl">{t("Banner")}</Heading>
       <Flex w={computedWidth} h="76px" position={"relative"} rounded="12px" mt={4}>
         <Image
-          src={banner ?? notFoundImage}
+          src={banner ? convertUriToUrl(banner) : notFoundImage}
           alt="ve_world_banner"
           style={{ height: 76, width: computedWidth, borderRadius: 12, overflow: "hidden" }}
           objectFit="cover"

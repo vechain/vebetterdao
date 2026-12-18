@@ -3358,5 +3358,22 @@
   "{{value}} votes": "{{value}} oy",
   "{{value}}x reward weight": "{{value}}x ödül ağırlığı",
   "{{wallets}} unique wallets performed {{actions}} sustainability actions": "{{wallets}} benzersiz cüzdan {{actions}} sürdürülebilirlik eylemi gerçekleştirdi",
-  "→": "→"
+  "→": "→",
+  "The higher your GM level, the greater your share of the GM Rewards Pool (5% of weekly B3TR emissions). Upgrade by donating B3TR to the DAO Treasury.": "GM seviyeniz ne kadar yüksek olursa, GM Ödül Havuzundan (haftalık B3TR emisyonlarının %5'i) alacağınız pay o kadar artar. DAO Hazinesine B3TR bağışlayarak yükseltin.",
+  "Your Node will be freed from this GM NFT. Your paid B3TR upgrade progress will not be affected.": "Düğümünüz bu GM NFT'den ayrılacaktır. Ödenmiş B3TR yükseltme ilerlemeniz etkilenmeyecektir.",
+  "Your Node is outdated. Endorsements are no longer active. Migrate to StarGate to restore full functionality.": "Düğümünüz güncel değil. Onaylar artık aktif değil. Tam işlevselliği geri yüklemek için StarGate'e geçin.",
+  "New progressive reward weights, lower Jupiter–Uranus upgrade costs, and investment parity across all tiers.": "Yeni artan oranlı ödül ağırlıkları, Jupiter–Uranus için daha düşük yükseltme maliyetleri ve tüm seviyelerde yatırım eşitliği.",
+  "GM NFT Restructuring": "GM NFT Yeniden Yapılandırması",
+  "Upgrade costs are lowered for Jupiter (80K), Saturn (130K), and Uranus (210K B3TR). Neptune and Galaxy are temporarily paused pending a future supply-cap proposal.": "Jupiter (80K), Saturn (130K) ve Uranus (210K B3TR) için yükseltme maliyetleri düşürüldü. Neptune ve Galaxy, gelecekteki arz sınırı teklifine kadar geçici olarak duraklatıldı.",
+  "Free node-based GM upgrades have been removed. All paid B3TR donations and leftover upgrade credits are preserved, and attached nodes can be detached anytime.": "Düğüm tabanlı ücretsiz GM yükseltmeleri kaldırıldı. Tüm ödenmiş B3TR bağışları ve kalan yükseltme kredileri korunur; bağlı düğümler istenildiği zaman ayrılabilir.",
+  "See the complete tier breakdown and updated parameters in the": "Tam seviye dağılımını ve güncellenmiş parametreleri inceleyin:",
+  "VeBetter Documentation": "VeBetter Dokümantasyonu",
+  "GM NFTs Just Got a Major Upgrade!": "GM NFT'ler Büyük Bir Güncelleme Aldı!",
+  "Weights now scale progressively so every next tier is 8% more efficient than the one before it.": "Ağırlıklar artık kademeli olarak artar; böylece her bir sonraki seviye bir öncekinden %8 daha verimli olur.",
+  "Buy Galaxy Member NFT": "Galaxy Member NFT Satın Al",
+  "Following the passed governance proposal, Galaxy Member NFT reward weights, upgrade costs, and node rules have been restructured - making upgrading your GM NFT an exciting investment again.": "Kabul edilen yönetişim teklifinin ardından, Galaxy Member NFT ödül ağırlıkları, yükseltme maliyetleri ve düğüm kuralları yeniden yapılandırıldı - GM NFT'nizi yükseltmek yeniden heyecan verici bir yatırım haline geliyor.",
+  "Progressive Reward Weights": "Artan Oranlı Ödül Ağırlıkları",
+  "Lower Higher-Tier Costs": "Düşük Üst Seviye Maliyetleri",
+  "Free Node Upgrades Removed": "Ücretsiz Düğüm Yükseltmeleri Kaldırıldı",
+  "Free node GM upgrades have been removed. You can detach an attached node at any time without affecting your paid B3TR upgrade progress.": "Ücretsiz düğüm GM yükseltmeleri kaldırıldı. Ödenmiş B3TR yükseltme ilerlemenizi etkilemeden bağlı bir düğümü istediğiniz zaman ayırabilirsiniz."
 }

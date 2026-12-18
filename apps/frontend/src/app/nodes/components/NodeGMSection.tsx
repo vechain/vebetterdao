@@ -19,6 +19,7 @@ import { TbPaperclip } from "react-icons/tb"
 import { AttachGMToXNodeModal } from "@/app/apps/components/AttachGMToXNodeModal"
 import { DetachGMToXNodeModal } from "@/app/apps/components/DetachGMToXNodeModal"
 import { useGetLevelAfterAttachingNode } from "@/app/apps/hooks/useGetLevelAfterAttachingNode"
+import { formatGmRewardWeight } from "@/constants/gmNfts"
 
 import { useGetUserGMs, UserGM } from "../../../api/contracts/galaxyMember/hooks/useGetUserGMs"
 import { UserNode } from "../../../api/contracts/xNodes/useGetUserNodes"
@@ -82,7 +83,7 @@ export const NodeGMSection = ({ node }: NodeGMSectionProps) => {
               </Text>
               {attachedGM.multiplier && (
                 <Text textStyle="sm" color="text.subtle">
-                  {attachedGM.multiplier}
+                  {formatGmRewardWeight(attachedGM.multiplier)}
                   {"x"} {t("reward weight")}
                 </Text>
               )}

@@ -8,6 +8,7 @@ import { FaChevronRight } from "react-icons/fa"
 
 import { UserGM } from "@/api/contracts/galaxyMember/hooks/useGetUserGMs"
 import { ConditionalWrapper } from "@/components/ConditionalWrapper"
+import { formatGmRewardWeight } from "@/constants/gmNfts"
 import { useSelectGM } from "@/hooks/galaxyMember/useSelectGM"
 
 import { useBreakpoints } from "../../../../hooks/useBreakpoints"
@@ -67,7 +68,7 @@ export const ProfileGMCard = ({ gm, isClickable }: { gm?: UserGM; isClickable: b
                 rounded="8px"
                 padding="4px 8px">
                 <Text textStyle={"xs"} lineClamp={1}>
-                  {t("{{value}}x reward weight", { value: gm.multiplier || 0 })}
+                  {t("{{value}}x reward weight", { value: formatGmRewardWeight(gm.multiplier) })}
                 </Text>
               </Box>
             </>
