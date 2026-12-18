@@ -79,7 +79,13 @@ export async function GET(request: NextRequest, { params }: Props) {
     // and the quorum (a share of VOT3 supply at the snapshot) does not exist yet.
     const bestBlockNumber = BigInt(bestBlock?.number ?? 0)
     const votingStarted = snapshot <= bestBlockNumber
-    const [quorumRequired, grantState] = await Promise.all([
+    // Real timestamp for a block that exists (block times drift from 10s when blocks are skipped);
+    // a future block can only be projected from its number.
+    const blockDate = async (blockNumber: bigint) => {
+      const block = blockNumber <= bestBlockNumber ? await thor.blocks.getBlockCompressed(Number(blockNumber)) : null
+      return block ? new Date(block.timestamp * 1000) : blockNumberToDate(blockNumber, bestBlock)
+    }
+    const [quorumRequired, grantState, votingStart, votingEnd] = await Promise.all([
       votingStarted
         ? executeMultipleClausesCall({
             thor,
@@ -100,6 +106,8 @@ export async function GET(request: NextRequest, { params }: Props) {
             ],
           }).then(([state]) => state)
         : undefined,
+      blockDate(snapshot),
+      blockDate(deadline),
     ])
 
     const totalPower = (results.data ?? []).reduce((acc, item) => acc + Number(item.totalPower ?? 0), 0)
@@ -121,9 +129,8 @@ export async function GET(request: NextRequest, { params }: Props) {
       proposer,
       createdAt: new Date(rawProposalEvent.meta.blockTimestamp * 1000).toISOString(),
       votingRoundId: roundIdVoteStart.toString(),
-      votingStart: blockNumberToDate(snapshot, bestBlock).toISOString(),
-      votingEnd: blockNumberToDate(deadline, bestBlock).toISOString(),
-      // A date is exact once its block exists; before that it is projected from the block number
+      votingStart: votingStart.toISOString(),
+      votingEnd: votingEnd.toISOString(),
       votingStartEstimated: !votingStarted,
       votingEndEstimated: deadline > bestBlockNumber,
       deposit: {
