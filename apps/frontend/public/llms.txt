@@ -1,0 +1,12 @@
+# VeBetter Governance
+
+> Governance app for VeBetterDAO on VeChain: proposals, grants, allocation voting. Pages are rendered client-side, so use the endpoints below to read proposal content.
+
+## Proposals and grants
+
+- `/proposals/{proposalId}.md`: proposal as markdown (title, type, state, proposer, deposit, voting dates, quorum, vote results, full description)
+- `/api/proposals/{proposalId}?format=json`: same data as JSON
+- `/proposals/{proposalId}` with header `Accept: text/markdown`: same markdown as the `.md` URL
+- Grants are proposals: the same works under `/grants/{proposalId}`
+
+Amounts are in VOT3. A voting date is an estimate while it is in the future (`votingStartEstimated`, `votingEndEstimated`). `quorum` is null until voting starts.
