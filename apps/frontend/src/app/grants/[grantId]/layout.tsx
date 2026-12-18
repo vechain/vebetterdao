@@ -69,6 +69,7 @@ export async function generateMetadata({ params }: Props, _parent: ResolvingMeta
     return {
       title: metadataTitle,
       description: metadataDesc,
+      alternates: { types: { "text/markdown": `${pageUrl}.md` } },
       openGraph: {
         title: metadataTitle,
         description: metadataDesc,
