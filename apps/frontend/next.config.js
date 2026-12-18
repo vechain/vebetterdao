@@ -61,7 +61,16 @@ const nextConfig = {
     })
     return config
   },
-  rewrites: () => [{ source: "/allocations", destination: "/allocations/vote" }],
+  rewrites: () => [
+    { source: "/allocations", destination: "/allocations/vote" },
+    // Machine-readable proposal: explicit .md suffix, or the page URL with `Accept: text/markdown`
+    { source: "/proposals/:proposalId(\\d+).md", destination: "/api/proposals/:proposalId" },
+    {
+      source: "/proposals/:proposalId(\\d+)",
+      has: [{ type: "header", key: "accept", value: "(.*)text/markdown(.*)" }],
+      destination: "/api/proposals/:proposalId",
+    },
+  ],
 }
 
 const withBundleAnalyzer = require("@next/bundle-analyzer")({

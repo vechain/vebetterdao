@@ -1,0 +1,9 @@
+# VeBetter Governance
+
+> Governance app for VeBetterDAO on VeChain: proposals, grants, allocation voting. Pages are rendered client-side, so use the endpoints below to read proposal content.
+
+## Proposals
+
+- `/proposals/{proposalId}.md`: proposal as markdown (title, state, proposer, voting dates, vote results, full description)
+- `/api/proposals/{proposalId}?format=json`: same data as JSON
+- `/proposals/{proposalId}` with header `Accept: text/markdown`: same markdown as the `.md` URL
