@@ -71,12 +71,14 @@ RUN rm -rf /usr/local/lib/node_modules/npm \
 
 # Upstream slim image lags Debian security fixes; patch flagged packages
 # until a rebuilt digest ships them (pam deb12u3, libzstd1 deb12u1, zlib1g deb12u1,
-# util-linux deb12u4 for CVE-2026-53613, glibc deb12u15 for CVE-2026-136270).
+# util-linux deb12u4 for CVE-2026-53613, glibc deb12u15 for CVE-2026-136270,
+# shadow 4.13.1 deb12u1 for CVE-2026-150246).
 RUN apt-get update \
   && apt-get install -y --no-install-recommends --only-upgrade \
     libpam0g libpam-modules libpam-modules-bin libpam-runtime libzstd1 zlib1g \
     bsdutils libblkid1 libmount1 libsmartcols1 libuuid1 mount util-linux util-linux-extra \
     libc6 libc-bin \
+    login passwd \
   && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
