@@ -69,11 +69,15 @@ export const NodeRow = ({
           <Badge colorPalette="purple" w="fit-content">
             {t("Free upgrade to {{name}}", { name: freeLevelName })}
           </Badge>
-        ) : freeLevelNum > 1 && freeLevelName ? (
+        ) : freeLevelNum > 0 && freeLevelName ? (
           <Text textStyle="xs" color="text.subtle">
             {t("Grants {{name}} level (already reached)", { name: freeLevelName })}
           </Text>
-        ) : null}
+        ) : (
+          <Text textStyle="xs" color="text.subtle">
+            {t("No free GM upgrade")}
+          </Text>
+        )}
       </VStack>
 
       {isAttachedToCurrentGM ? (
