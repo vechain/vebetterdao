@@ -11,7 +11,7 @@ export const StargateMigrationBanner = () => {
       illustration="/assets/3d-illustrations/node.webp"
       title={t("Migrate your Legacy Node")}
       description={t(
-        "Your Node is outdated. Endorsements and Galaxy Member benefits are no longer active. Migrate to Stargate to restore full functionality.",
+        "Your Node is outdated. Endorsements are no longer active. Migrate to StarGate to restore full functionality.",
       )}
       cta={
         <Button size={{ base: "sm", md: "md" }} asChild variant="primary" maxWidth="max-content">

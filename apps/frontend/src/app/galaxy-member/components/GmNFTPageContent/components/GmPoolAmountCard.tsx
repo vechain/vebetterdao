@@ -10,7 +10,7 @@ import { usePotentialRewardsFromIndexer } from "../../../../../api/contracts/rew
 import { useAllocationAmount } from "../../../../../api/contracts/xAllocations/hooks/useAllocationAmount"
 import { useCurrentAllocationsRoundId } from "../../../../../api/contracts/xAllocations/hooks/useCurrentAllocationsRoundId"
 import { useGMLevelsOverview } from "../../../../../api/indexer/gm/useGMLevelsOverview"
-import { gmNfts } from "../../../../../constants/gmNfts"
+import { formatGmRewardWeight, gmNfts } from "../../../../../constants/gmNfts"
 import { useGMPoolAmount } from "../../../../../hooks/galaxyMember/useGMPoolAmount"
 
 const compactFormatter = getCompactFormatter(2)
@@ -88,7 +88,7 @@ export const GmPoolAmountCard = () => {
                     {
                       name: nextLevelNft.name,
                       amount: compactFormatter.format(rewardIncrease),
-                      multiplier: nextLevelNft.multiplier,
+                      multiplier: formatGmRewardWeight(nextLevelNft.multiplier),
                     },
                   )}
                 </Text>

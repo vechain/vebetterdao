@@ -1,14 +1,11 @@
 import { Button, Card, HStack, Stack, VStack, Text, Heading, useDisclosure, Spinner } from "@chakra-ui/react"
 import NextLink from "next/link"
-import { useState } from "react"
 import { useTranslation } from "react-i18next"
 
-import { AttachGMToXNodeModal } from "@/app/apps/components/AttachGMToXNodeModal"
 import { DetachGMToXNodeModal } from "@/app/apps/components/DetachGMToXNodeModal"
-import { xNodeToGMstartingLevel } from "@/constants/gmNfts"
 
 import { useGetUserGMs, UserGM } from "../../../../api/contracts/galaxyMember/hooks/useGetUserGMs"
-import { useGetUserNodes, UserNode } from "../../../../api/contracts/xNodes/useGetUserNodes"
+import { useGetUserNodes } from "../../../../api/contracts/xNodes/useGetUserNodes"
 
 import { GalaxyLevelsCard } from "./components/GalaxyLevelsCard"
 import { GmNFTPageHeader } from "./components/GmNFTPageHeader"
@@ -24,18 +21,6 @@ export const GmNFTPageContent = () => {
   const { t } = useTranslation()
   const { data: userNodesInfo, isLoading: isUserNodesLoading } = useGetUserNodes()
   const { data: userGMs, isLoading: isUserGMsLoading } = useGetUserGMs()
-  const [selectedNode, setSelectedNode] = useState<UserNode | undefined>(undefined)
-
-  const {
-    open: isAttachGMToXNodeModalOpen,
-    onOpen: onAttachGMToXNodeModalOpen,
-    onClose: onAttachGMToXNodeModalClose,
-  } = useDisclosure()
-
-  const handleAttachClick = (node: UserNode) => {
-    setSelectedNode(node)
-    onAttachGMToXNodeModalOpen()
-  }
 
   const {
     open: isDetachGMToXNodeModalOpen,
@@ -56,29 +41,7 @@ export const GmNFTPageContent = () => {
   const userNodes = userNodesInfo?.nodesManagedByUser ?? []
   const nodesAttachedToGMs = userNodes.filter(node => node.isGmAttached)
   const attachedNode = nodesAttachedToGMs.find(node => node.gmAttachedTokenId.toString() === gm.tokenId)
-
-  const nodeIdsAttachedToOtherGMs = new Set(
-    nodesAttachedToGMs.filter(node => node.gmAttachedTokenId.toString() !== gm.tokenId).map(node => node.id.toString()),
-  )
-
-  const currentLevelNum = Number(gm.tokenLevel)
-
-  const actionableNodes = userNodes
-    .filter(node => {
-      if (attachedNode?.id === node.id) return true
-      if (nodeIdsAttachedToOtherGMs.has(node.id.toString())) return false
-      const freeLevel = xNodeToGMstartingLevel[node.levelId] ?? 0
-      return freeLevel > currentLevelNum
-    })
-    .sort((a, b) => {
-      if (a.id.toString() === gm.nodeIdAttached?.toString()) return -1
-      if (b.id.toString() === gm.nodeIdAttached?.toString()) return 1
-      const aLevel = xNodeToGMstartingLevel[a.levelId] ?? 0
-      const bLevel = xNodeToGMstartingLevel[b.levelId] ?? 0
-      return bLevel - aLevel
-    })
-
-  const hasMoreNodes = userNodes.length > actionableNodes.length
+  const hasMoreNodes = userNodes.length > (attachedNode ? 1 : 0)
 
   return (
     <VStack align="stretch" flex="1" gap="4">
@@ -90,52 +53,45 @@ export const GmNFTPageContent = () => {
           <GmUpgradesActivityList />
         </VStack>
         <VStack flex={{ base: "none", md: 1.5 }} align="stretch" gap="4" minW="0">
-          <Card.Root variant="primary" maxH={"fit-content"}>
-            <Card.Header>
-              <HStack justify="space-between" align="start">
-                <VStack align="stretch" gap={1} flex={1}>
-                  <HStack gap={2} justify="space-between">
-                    <Heading textStyle="lg">{t("Node upgrades")}</Heading>
-                  </HStack>
-                  <Text textStyle="xs" color="text.subtle">
-                    {t(
-                      "Attach a node to your GM NFT to get a free level upgrade. Higher-tier nodes unlock higher GM levels.",
-                    )}
-                  </Text>
-                </VStack>
-              </HStack>
-            </Card.Header>
-            <Card.Body>
-              {actionableNodes.length > 0 ? (
+          {attachedNode && (
+            <Card.Root variant="primary" maxH={"fit-content"}>
+              <Card.Header>
+                <HStack justify="space-between" align="start">
+                  <VStack align="stretch" gap={1} flex={1}>
+                    <HStack gap={2} justify="space-between">
+                      <Heading textStyle="lg">{t("Node upgrades")}</Heading>
+                    </HStack>
+                    <Text textStyle="xs" color="text.subtle">
+                      {t(
+                        "Free node GM upgrades have been removed. You can detach an attached node at any time without affecting your paid B3TR upgrade progress.",
+                      )}
+                    </Text>
+                  </VStack>
+                </HStack>
+              </Card.Header>
+              <Card.Body>
                 <VStack align={"stretch"} gap="3">
-                  {actionableNodes.map((node: UserNode) => (
-                    <NodeRow
-                      key={node.id.toString()}
-                      node={node}
-                      gmId={gm.tokenId}
-                      currentGMLevel={gm.tokenLevel}
-                      isAttachedToCurrentGM={attachedNode?.id === node.id}
-                      isAttachedToOtherGM={nodeIdsAttachedToOtherGMs.has(node.id.toString())}
-                      hasAttachedNode={!!attachedNode}
-                      onAttach={() => handleAttachClick(node)}
-                      onDetach={onDetachGMToXNodeModalOpen}
-                    />
-                  ))}
+                  <NodeRow
+                    node={attachedNode}
+                    gmId={gm.tokenId}
+                    currentGMLevel={gm.tokenLevel}
+                    isAttachedToCurrentGM={true}
+                    isAttachedToOtherGM={false}
+                    hasAttachedNode={true}
+                    onAttach={() => {}}
+                    onDetach={onDetachGMToXNodeModalOpen}
+                  />
                 </VStack>
-              ) : (
-                <Text textStyle="sm" color="text.subtle">
-                  {t("None of your nodes can upgrade this GM NFT further.")}
-                </Text>
-              )}
-            </Card.Body>
-            <Card.Footer>
-              {hasMoreNodes && (
-                <Button mt={4} variant="secondary" size="sm" asChild width="full">
-                  <NextLink href="/nodes">{t("View all nodes")}</NextLink>
-                </Button>
-              )}
-            </Card.Footer>
-          </Card.Root>
+              </Card.Body>
+              <Card.Footer>
+                {hasMoreNodes && (
+                  <Button mt={4} variant="secondary" size="sm" asChild width="full">
+                    <NextLink href="/nodes">{t("View all nodes")}</NextLink>
+                  </Button>
+                )}
+              </Card.Footer>
+            </Card.Root>
+          )}
           <GalaxyLevelsCard />
         </VStack>
       </Stack>
@@ -146,15 +102,6 @@ export const GmNFTPageContent = () => {
         isOpen={isDetachGMToXNodeModalOpen}
         onClose={() => {
           onDetachGMToXNodeModalClose()
-        }}
-      />
-      <AttachGMToXNodeModal
-        gmId={gm.tokenId}
-        node={selectedNode}
-        isOpen={isAttachGMToXNodeModalOpen}
-        onClose={() => {
-          setSelectedNode(undefined)
-          onAttachGMToXNodeModalClose()
         }}
       />
     </VStack>

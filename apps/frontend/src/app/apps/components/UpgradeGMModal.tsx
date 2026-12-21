@@ -3,7 +3,7 @@ import { getCompactFormatter } from "@repo/utils/FormattingUtils"
 import { useCallback, useMemo } from "react"
 import { useTranslation } from "react-i18next"
 
-import { gmNfts } from "@/constants/gmNfts"
+import { formatGmRewardWeight, gmNfts } from "@/constants/gmNfts"
 import AnalyticsUtils from "@/utils/AnalyticsUtils/AnalyticsUtils"
 
 import { useNextLevelImage } from "../../../api/contracts/galaxyMember/hooks/useNextLevelImage"
@@ -94,7 +94,9 @@ export const UpgradeGMModal: React.FC<UpgradeGMModalProps> = ({
             </Card.Root>
             {nextLevelGM && (
               <Text textStyle="sm" color="text.subtle" pt={2}>
-                {t("Your reward weight will increase to {{multiplier}}x", { multiplier: nextLevelGM.multiplier })}
+                {t("Your reward weight will increase to {{multiplier}}x", {
+                  multiplier: formatGmRewardWeight(nextLevelGM.multiplier),
+                })}
               </Text>
             )}
           </VStack>

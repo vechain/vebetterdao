@@ -53,6 +53,7 @@ import { DelegatingBanner } from "./components/DelegatingBanner"
 import { DoActionBanner } from "./components/DoActionBanner/DoActionBanner"
 import { EntityBanner } from "./components/EntityBanner"
 import { FreshnessMultiplierBanner } from "./components/FreshnessMultiplierBanner"
+import { GmRestructuringBanner } from "./components/GmRestructuringBanner"
 import { LowVthoBanner } from "./components/LowVthoBanner/LowVthoBanner"
 import { NavigatorsBanner } from "./components/NavigatorsBanner"
 import { NewAppBanner } from "./components/NewAppBanner/NewAppBanner"
@@ -70,6 +71,7 @@ import "@/app/theme/swiper-custom.css"
 // VTHO threshold for low VTHO that triggers the banner
 const VTHO_THRESHOLD = 5
 const VEPASSPORT_UPDATE_SUNSET_ROUND = 128
+const GM_RESTRUCTURING_SUNSET_ROUND = 138
 
 export const ActionBanner = () => {
   const { account, connection } = useWallet()
@@ -273,6 +275,9 @@ export const ActionBanner = () => {
     if (showDoActionBanner) return <DoActionBanner key="do-action" />
   }, [showSignaledBanner, showLowVthoBanner, showEntityBanner, showDoActionBanner, showDelegatingBanner])
 
+  const showGmRestructuringBanner =
+    currentRoundId <= GM_RESTRUCTURING_SUNSET_ROUND && (preferences?.[BannerStorageKey.SHOW_GM_RESTRUCTURING] ?? true)
+
   const showVePassportThresholdBanner =
     currentRoundId <= VEPASSPORT_UPDATE_SUNSET_ROUND &&
     !showCantVoteBanners &&
@@ -327,6 +332,9 @@ export const ActionBanner = () => {
       bannerComponents.push(<ChallengeNeededActionsBanner key="challenge-needed-actions" />)
     if (showStargateBanner) bannerComponents.push(<StargateMigrationBanner key="stargate-migration" />)
 
+    if (showGmRestructuringBanner) {
+      bannerComponents.push(<GmRestructuringBanner key="gm-restructuring" />)
+    }
     if (showVePassportThresholdBanner) {
       bannerComponents.push(<VePassportThresholdBanner key="vepassport-threshold" />)
     }
@@ -350,6 +358,7 @@ export const ActionBanner = () => {
     showCastVoteBanner,
     showCastVoteInProposalBanners,
     proposalsToVoteBanners,
+    showGmRestructuringBanner,
     showVePassportThresholdBanner,
     showFreshnessMultiplierBanner,
     showNavigatorsBanner,
