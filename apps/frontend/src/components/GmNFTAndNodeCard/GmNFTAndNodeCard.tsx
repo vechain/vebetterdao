@@ -7,7 +7,6 @@ import { useMemo } from "react"
 import { useTranslation } from "react-i18next"
 
 import NFTEarthIcon from "@/components/Icons/svg/nft-earth.svg"
-import { formatGmRewardWeight } from "@/constants/gmNfts"
 
 import { useGetUserGMs } from "../../api/contracts/galaxyMember/hooks/useGetUserGMs"
 import { useCreatorNftBalance } from "../../api/contracts/x2EarnCreator/useCreatorNftBalance"
@@ -92,7 +91,7 @@ export const GmNFTAndNodeCard = () => {
                 <GmCard
                   subtitle={t("Galaxy Member")}
                   title={selectedGM?.metadata?.name || "name"}
-                  footer={`${formatGmRewardWeight(selectedGM?.multiplier)}x ${t("GM reward weight")}`}
+                  footer={`${selectedGM?.multiplier || 0}x ${t("GM reward weight")}`}
                   images={selectedGM?.metadata?.image ? [selectedGM?.metadata?.image] : []}
                   href="/galaxy-member"
                 />

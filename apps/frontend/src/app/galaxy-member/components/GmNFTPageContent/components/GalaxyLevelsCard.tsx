@@ -19,7 +19,7 @@ import { useTranslation } from "react-i18next"
 import { FaChevronDown } from "react-icons/fa6"
 
 import { ToggleTip } from "@/components/ui/toggle-tip"
-import { formatGmRewardWeight, gmNfts } from "@/constants/gmNfts"
+import { gmNfts } from "@/constants/gmNfts"
 
 import { UserGM, useGetUserGMs } from "../../../../../api/contracts/galaxyMember/hooks/useGetUserGMs"
 import { useGMMaxLevel } from "../../../../../api/contracts/galaxyMember/hooks/useGMMaxLevel"
@@ -90,11 +90,11 @@ const LevelRow = ({
               WebkitBackgroundClip: "text",
               WebkitTextFillColor: "transparent",
             }}>
-            {formatGmRewardWeight(gmNft.multiplier)}
+            {gmNft.multiplier}
           </Heading>
         ) : (
           <Text textStyle="lg" color="text.subtle">
-            {formatGmRewardWeight(gmNft.multiplier)}
+            {gmNft.multiplier}
           </Text>
         )}
       </Flex>
@@ -192,12 +192,12 @@ export const GalaxyLevelsCard = () => {
                           {t("Cost")}
                         </Text>
                       </SimpleGrid>
-                      {allLevels.map(nft => (
+                      {gmNfts.map(nft => (
                         <SimpleGrid key={nft.level} alignItems="center" columns={3} gap={2} py={2}>
                           <Text textStyle="sm" fontWeight="bold">
                             {nft.name}
                           </Text>
-                          <Text textStyle="sm">{formatGmRewardWeight(nft.multiplier)}</Text>
+                          <Text textStyle="sm">{nft.multiplier}</Text>
                           <Text textStyle="sm">{compactFormatter.format(nft.b3trToUpgrade)}</Text>
                         </SimpleGrid>
                       ))}
@@ -210,7 +210,7 @@ export const GalaxyLevelsCard = () => {
               </HStack>
               <Text textStyle="sm" color="text.subtle">
                 {t(
-                  "The higher your GM level, the greater your share of the GM Rewards Pool (5% of weekly B3TR emissions). Upgrade by donating B3TR to the DAO Treasury.",
+                  "The higher your GM level, the greater your share of the GM Rewards Pool (5% of weekly B3TR emissions). Upgrade by burning B3TR or by attaching a VeChain Node for a free boost.",
                 )}
               </Text>
             </VStack>
