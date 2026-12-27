@@ -60,7 +60,7 @@ RUN --mount=type=cache,target=/app/packages/contracts/cache,id=hardhat-cache \
 # ============================================================================
 # Production stage (minimal image)
 # ============================================================================
-FROM node:22-slim@sha256:c3de60bf2f9dd0ac6370e6117950ff62d6e339527e7472301c9c78a017978392
+FROM node:22-slim@sha256:e9f565d32859f0cbfb52125eafe8be39390f24dac302dc3cdf566e8ba3ab21ee
 
 # Next.js standalone runs `node server.js`; npm/npx/corepack aren't invoked
 # at runtime. Removing them drops the bundled-npm CVE surface (tar,
@@ -70,9 +70,15 @@ RUN rm -rf /usr/local/lib/node_modules/npm \
     /usr/local/bin/corepack /opt/yarn-*
 
 # Upstream slim image lags Debian security fixes; patch flagged packages
-# until a rebuilt digest ships them (perl-base deb12u4).
+# until a rebuilt digest ships them (pam deb12u3, libzstd1 deb12u1, zlib1g deb12u1,
+# util-linux deb12u4 for CVE-2026-53613, glibc deb12u15 for CVE-2026-136270,
+# shadow 4.13.1 deb12u1 for CVE-2026-150246).
 RUN apt-get update \
-  && apt-get install -y --no-install-recommends --only-upgrade perl-base \
+  && apt-get install -y --no-install-recommends --only-upgrade \
+    libpam0g libpam-modules libpam-modules-bin libpam-runtime libzstd1 zlib1g \
+    bsdutils libblkid1 libmount1 libsmartcols1 libuuid1 mount util-linux util-linux-extra \
+    libc6 libc-bin \
+    login passwd \
   && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app

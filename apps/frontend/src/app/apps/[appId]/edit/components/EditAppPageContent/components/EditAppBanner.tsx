@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next"
 import { toaster } from "@/components/ui/toaster"
 import { blobToBase64 } from "@/utils/BlobUtils"
 import { handleImageCompression } from "@/utils/imageListCompression"
+import { convertUriToUrl } from "@/utils/uri"
 
 import { IMAGE_REQUIREMENTS, BANNER_UPLOAD_GUIDELINES } from "../../../../../../../constants/XAppsMedia"
 import { EditAppForm } from "../EditAppPageContent"
@@ -53,7 +54,7 @@ export const EditAppBanner = ({ form }: Props) => {
       </Text>
       <Flex w="full" h="220px" flexBasis={"64px"} position={"relative"} rounded="16px">
         <Image
-          src={banner ?? notFoundImage}
+          src={banner ? convertUriToUrl(banner) : notFoundImage}
           alt={"banner"}
           maxWidth="none"
           h="220px"
